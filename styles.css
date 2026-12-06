@@ -2227,7 +2227,7 @@ main > .exam-countdown-bar:first-child .container {
 
 .profile-links li {
   display: grid;
-  grid-template-columns: 130px 1fr;
+  grid-template-columns: 140px 1fr;
   gap: 2px 14px;
   align-items: baseline;
   font-size: 0.9375rem;
