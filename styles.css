@@ -148,6 +148,7 @@ a:hover {
 .article-body p a:not([class]),
 .article-body li a:not([class]),
 .article-body td a:not([class]),
+.article-body blockquote a:not([class]),
 .explanation-content a:not([class]),
 .doc-page p a:not([class]),
 .doc-page li a:not([class]),
@@ -4035,6 +4036,7 @@ main > .exam-countdown-bar:first-child .container {
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 .related-study a:focus-visible {
   outline: 2px solid var(--color-primary);
