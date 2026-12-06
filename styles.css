@@ -142,6 +142,21 @@ a:hover {
   color: var(--color-primary-dark);
 }
 
+/* 文・一覧・表の中で、文字だけで示すリンクには下線を引く（2026-12-06）。
+   前は記事の参考資料が灰色の文字だけで、ほかの文と見分けられなかった。
+   ヘッダー・パンくず・フッター・目次・カード・ボタンのように、形でリンクと分かる部品には引かない */
+.article-body p a:not([class]),
+.article-body li a:not([class]),
+.article-body td a:not([class]),
+.explanation-content a:not([class]),
+.doc-page p a:not([class]),
+.doc-page li a:not([class]),
+main .theme-table a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 /* キーボード操作の現在地は全要素で同じ緑の枠にそろえる */
 :focus-visible {
   outline: 2px solid var(--color-primary);
@@ -909,11 +924,13 @@ a.kindle-context:hover {
   color: var(--color-primary);
   font-size: 0.8125rem;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .kindle-ku-link:hover {
-  text-decoration: underline;
+  color: var(--color-primary-dark);
 }
 
 .kindle-ku-link:focus-visible {
@@ -959,6 +976,12 @@ main > .exam-countdown-bar:first-child .container {
 
 .exam-countdown-text {
   color: var(--color-text);
+}
+
+/* 試験の後の1行は文が長いので、文を1行目に、リンク2つを2行目にまとめる（2026-12-06）。
+   前は1つ目のリンクだけが文の後ろに残り、2つ目が次の行へ送られていた */
+.post-exam-bar .exam-countdown-text {
+  flex-basis: 100%;
 }
 
 .exam-countdown-text .num {
@@ -3052,13 +3075,14 @@ main > .exam-countdown-bar:first-child .container {
   font-weight: 500;
   line-height: 1.5;
   color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
   transition: color 0.12s ease;
 }
 
 .reference-link:hover .reference-link-title {
   color: var(--color-primary-dark);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .reference-link-domain {

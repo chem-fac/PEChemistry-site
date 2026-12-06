@@ -76,6 +76,18 @@ function initExamCountdownBar(days) {
 // published and where to review. Hidden automatically after POST_EXAM_DAYS.
 const POST_EXAM_DAYS = 14;
 const OFFICIAL_ANSWERS_URL = "https://www.engineer.or.jp/c_categories/index02012.html";
+// The day the official answers were confirmed published (YYYY-MM-DD, JST). From this day the
+// line says the answers are published. A date before EXAM_DATE counts as not yet published, so
+// when EXAM_DATE moves to the next exam, the line says "will be published" until this is updated.
+const ANSWERS_PUBLISHED_DATE = "2026-12-06";
+
+function answersPublished() {
+  if (!ANSWERS_PUBLISHED_DATE || ANSWERS_PUBLISHED_DATE < EXAM_DATE) return false;
+  const now = new Date();
+  const jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  const today = [jst.getFullYear(), String(jst.getMonth() + 1).padStart(2, "0"), String(jst.getDate()).padStart(2, "0")].join("-");
+  return today >= ANSWERS_PUBLISHED_DATE;
+}
 
 function initPostExamBar() {
   const breadcrumb = document.querySelector("main .breadcrumb");
@@ -87,7 +99,9 @@ function initPostExamBar() {
   inner.className = "container";
   const text = document.createElement("span");
   text.className = "exam-countdown-text";
-  text.textContent = EXAM_LABEL + "の正答は、日本技術士会のサイトで公表されます。";
+  text.textContent = EXAM_LABEL + (answersPublished()
+    ? "の正答は、日本技術士会のサイトで公表されています。"
+    : "の正答は、日本技術士会のサイトで公表されます。");
   const official = document.createElement("a");
   official.href = OFFICIAL_ANSWERS_URL;
   official.target = "_blank";
