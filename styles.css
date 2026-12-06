@@ -109,6 +109,8 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   line-height: 1.8;
+  /* 句読点やかっこを詰めない。既定の詰め方では、閉じかっこで終わる文にリンクや数式などの区切りがあると、区切りから後ろが丸ごと次の行へ送られ、右に空白ができる */
+  text-spacing-trim: space-all;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   display: flex;
@@ -287,6 +289,10 @@ img {
   color: var(--color-text);
   line-height: 1.45;
   margin-bottom: 18px;
+}
+/* 題は <br> で分けず、まとまりごとに折り返す。入る幅では1行にする */
+.hero h1 .h1-part {
+  display: inline-block;
 }
 
 .hero-description {
@@ -2207,7 +2213,6 @@ main > .exam-countdown-bar:first-child .container {
   line-height: 1.85;
   color: var(--color-text-secondary);
   font-size: 0.9375rem;
-  max-width: 40em;
 }
 
 .profile-links {
